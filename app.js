@@ -10,7 +10,7 @@ function srcLink(s){const a=element('a',s.name);a.href=s.url;a.target='_blank';a
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function copy(text){try{await navigator.clipboard.writeText(text)}catch{let e=element('textarea');e.value=text;document.body.append(e);e.select();document.execCommand('copy');e.remove()}message('تم النسخ')}
 function wrap(ctx,text,maxWidth){let lines=[];for(const p of String(text).split('\n')){let line='';for(const word of p.split(/\s+/)){let test=line?line+' '+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}lines.push(line)}return lines}
-function type(ctx,text,x,y,width,size,color,weight=400,maxLines=5,dir='rtl'){ctx.direction=dir;ctx.textAlign=dir==='rtl'?'right':'left';ctx.textBaseline='top';let lines;do{ctx.font=weight+' '+size+'px "Noto Sans Arabic",Tahoma,Arial';lines=wrap(ctx,text,width);if(lines.length<=maxLines||size<15)break;size*=.92}while(true);let lh=size*1.48;ctx.fillStyle=color;lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lh,width));return y+lines.length*lh}
+function type(ctx,text,x,y,width,size,color,weight=400,maxLines=5,dir='rtl'){ctx.direction=dir;ctx.textAlign=dir==='rtl'?'right':'left';ctx.textBaseline='top';let lines;do{ctx.font=weight+' '+size+'px "Manrope","Noto Kufi Arabic",Tahoma,Arial';lines=wrap(ctx,text,width);if(lines.length<=maxLines||size<15)break;size*=.92}while(true);let lh=size*1.55;ctx.fillStyle=color;lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lh,width));return y+lines.length*lh}
 function crop(ctx,img,x,y,w,h,zoom=1){if(!img||!img.complete||!img.naturalWidth)return;let scale=Math.max(w/img.naturalWidth,h/img.naturalHeight)*zoom;let iw=w/scale,ih=h/scale;ctx.drawImage(img,(img.naturalWidth-iw)/2,(img.naturalHeight-ih)/2,iw,ih,x,y,w,h)}
 function rect(ctx,x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function draw(target,m,n=0,opts={}){
@@ -27,9 +27,9 @@ function draw(target,m,n=0,opts={}){
  const yearY=p+.096*u;type(ctx,m.c.year,wide?p:p,yearY,tw,.05*u,soft,700,2,'ltr');
  let sy=wide?h*.24:h*.23;
  if(opts.motion!==undefined){ctx.save();ctx.globalAlpha=Math.min(1,.30+opts.motion*4);sy+=(1-Math.min(1,opts.motion*4))*u*.025}
- let y=type(ctx,s.title,ax,sy,tw,.083*u,ink,700,3);
+ let y=type(ctx,s.title,ax,sy,tw,.075*u,ink,700,3);
  rect(ctx,ax-.145*u,y+.022*u,.145*u,.004*u,gold);
- type(ctx,s.body,ax,y+.063*u,tw,.034*u,ink,400,wide?4:5);
+ type(ctx,s.body,ax,y+.063*u,tw,.031*u,ink,400,wide?4:5);
  if(opts.motion!==undefined)ctx.restore();
  const footH=.15*u,footY=h-p-footH*.73;
  let fg=ctx.createLinearGradient(0,h-footH*1.9,0,h);fg.addColorStop(0,'transparent');fg.addColorStop(.45,bg);fg.addColorStop(1,bg);ctx.fillStyle=fg;ctx.fillRect(0,h-footH*1.9,w,footH*1.9);
@@ -73,4 +73,4 @@ $('verifyBtn').onclick=verify;$('useContent').onclick=()=>{$('verifyText').value
 $('factCards').replaceChildren(...Object.entries(D.facts).map(([id,f])=>{let c=element('article','','fact-card');c.append(element('span',id,'hint'),element('h4',f.text));f.source.forEach(s=>c.append(srcLink(D.sources[s])));return c}),...['S8'].map(id=>{let c=element('article','','fact-card');c.append(element('h4',D.sources[id].name),element('p',D.sources[id].note));c.append(srcLink(D.sources[id]));return c}));
 $('promptList').replaceChildren(...D.prompts.map((p,i)=>{let c=element('article','','prompt-card');c.append(element('p',p));let b=element('button','نسخ الطلب','text-btn');b.onclick=()=>copy(p);c.append(b);return c}));
 $('downloadPrompts').onclick=()=>download(new Blob([D.prompts.map((p,i)=>(i+1)+'. '+p).join('\n\n')],{type:'text/plain;charset=utf-8'}),'riwayat-watan-prompts.txt');
-art.onload=()=>{poster();storyboard()};art.src='assets/heritage.jpg';all();document.fonts.ready.then(all);
+art.onload=()=>{poster();storyboard()};art.src='assets/heritage.jpg';all();Promise.all([document.fonts.load('700 50px "Noto Kufi Arabic"','رواية وطن'),document.fonts.load('400 40px "Noto Kufi Arabic"','الدولة السعودية'),document.fonts.load('700 50px Manrope'),document.fonts.load('400 40px Manrope')]).then(all,all);

@@ -21,7 +21,7 @@
 `node tests.cjs`
 
 ## ملاحظات
-مبادرة شخصية غير رسمية ولا تمثّل أي جهة حكومية. التحقق قائم على قواعد محدودة ويستلزم الرجوع إلى المصادر. الصورة الافتراضية تصور فني مولّد، وليست صورة أرشيفية؛ الصور المرفوعة مسؤولية مستخدمها. لا تتضمن المنصة شعارًا أو علمًا رسميًا. الخط Noto Sans Arabic، راجع [ترخيص الخط](assets/FONT-LICENSE.txt).
+مبادرة شخصية غير رسمية ولا تمثّل أي جهة حكومية. التحقق قائم على قواعد محدودة ويستلزم الرجوع إلى المصادر. الصورة الافتراضية تصور فني مولّد، وليست صورة أرشيفية؛ الصور المرفوعة مسؤولية مستخدمها. لا تتضمن المنصة شعارًا أو علمًا رسميًا. الخط العربي Noto Kufi Arabic ([الترخيص](assets/FONT-LICENSE.txt)) والإنجليزي Manrope ([الترخيص](assets/MANROPE-LICENSE.txt)).
 
 Built with vanilla HTML, CSS and JavaScript. No account, no API key, and no cloud upload required. Independent personal initiative; the deterministic content engine is not a generative AI model. The AI skill runs separately in compatible tools.
 
